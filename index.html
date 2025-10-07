@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tugas 3 — Scope & Closure (setTimeout)</title>
+</head>
+<body>
+  <h2>Tugas 3 — Scope & Closure (setTimeout)</h2>
+
+  <button onclick="runTimers(5, tampilkan)">Jalankan Timer</button>
+
+  <div id="output"></div>
+
+  <script>
+    // ======== Perbaiki fungsi ini ========
+    function runTimers(N, cb) {
+      for (let i = 0; i < N; i++) {  // perbaiki agar cb menerima 0..N-1
+        setTimeout(function() {
+          cb(i);
+        }, i * 100);
+      }
+    }
+
+    function tampilkan(i) {
+      const out = document.getElementById("output");
+      out.innerHTML += i + "<br>";
+    }
+    // =====================================
+  </script>
+</body>
+</html>
